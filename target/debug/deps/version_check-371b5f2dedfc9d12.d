@@ -1,0 +1,10 @@
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-dpkg-scanpackages/target/debug/deps/version_check-371b5f2dedfc9d12.d: /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/lib.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/version.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/channel.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/date.rs
+
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-dpkg-scanpackages/target/debug/deps/libversion_check-371b5f2dedfc9d12.rlib: /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/lib.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/version.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/channel.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/date.rs
+
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-dpkg-scanpackages/target/debug/deps/libversion_check-371b5f2dedfc9d12.rmeta: /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/lib.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/version.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/channel.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/date.rs
+
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/lib.rs:
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/version.rs:
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/channel.rs:
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/date.rs:

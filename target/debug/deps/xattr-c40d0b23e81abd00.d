@@ -1,0 +1,9 @@
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-dpkg-scanpackages/target/debug/deps/xattr-c40d0b23e81abd00.d: /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/lib.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/error.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/sys/mod.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/util.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/sys/linux_macos.rs
+
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-dpkg-scanpackages/target/debug/deps/libxattr-c40d0b23e81abd00.rmeta: /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/lib.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/error.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/sys/mod.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/util.rs /home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/sys/linux_macos.rs
+
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/lib.rs:
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/error.rs:
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/sys/mod.rs:
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/util.rs:
+/home/aaryansinghchauhan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-1.7.0/src/sys/linux_macos.rs:

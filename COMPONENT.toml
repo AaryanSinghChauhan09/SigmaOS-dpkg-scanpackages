@@ -1,0 +1,22 @@
+[component]
+name = "SigmaOS-dpkg-scanpackages"
+kind = "library"
+version = "0.1.0"
+format = "rust"
+id = "dpkg-scanpackages"
+license = "GPL-3.0-or-later"
+description = "dpkg-scanpackages-compatible Packages index generator: .deb control extraction (ar+tar+gz/xz/zst), checksums, sorted deb822 output"
+
+[component.metadata]
+category = "packaging"
+branch = "main"
+docs = "README.md"
+
+[contract]
+provides = ["dpkg-scanpackages", "sigmaos-dpkg-scanpackages"]
+depends_on = []
+
+[maturity]
+status = "stable"
+test_evidence = "cargo test: 5 unit tests green; clippy -D warnings clean; fmt clean"
+next_milestone = "override-file field injection; -A arch filtering; .dsc Sources index (dpkg-scansources)"
