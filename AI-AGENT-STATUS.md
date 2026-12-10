@@ -11,13 +11,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~779 LOC
 - **Language:** rust · **Maturity:** stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** feat(dpkg-scanpackages): implement override-file injection, -a/-A/--arch filtering, path-prefix, and AAA CLI tests (2026-12-10)
-- **Working tree:** 2526 uncommitted change(s)
+- **Last commit:** fix: mark tools-sigmaos.sh executable (2026-12-10)
+- **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-scanpackages.git
-- **Unpushed commits:** 0
+- **Unpushed commits:** 1
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** dpkg-scanpackages, sigmaos-dpkg-scanpackages
