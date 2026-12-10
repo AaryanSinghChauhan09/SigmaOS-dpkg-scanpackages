@@ -53,6 +53,22 @@ impl Stanza {
             .map(|f| f.value.as_str())
             .collect()
     }
+    /// Set or replace the first field matching `name` (case-insensitive).
+    pub fn set(&mut self, name: &str, value: impl Into<String>) {
+        let value = value.into();
+        if let Some(existing) = self
+            .fields
+            .iter_mut()
+            .find(|f| f.name.eq_ignore_ascii_case(name))
+        {
+            existing.value = value;
+        } else {
+            self.fields.push(Field {
+                name: name.to_string(),
+                value,
+            });
+        }
+    }
 }
 
 /// Parse deb822 text into stanzas. Continuation lines start with a
@@ -228,21 +244,133 @@ pub struct IndexEntry {
     pub sha256: String,
 }
 
+/// One entry from a Debian `override` file.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OverrideEntry {
+    pub priority: String,
+    pub section: String,
+    pub maintainer: Option<String>,
+}
+
+/// Options controlling `scan_packages_with_options`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ScanOptions {
+    /// If set, only include packages matching this architecture or `all`.
+    pub arch: Option<String>,
+    /// Optional prefix prepended to `Filename:` entries (relative to `root`).
+    pub path_prefix: Option<String>,
+    /// Package override entries keyed by package name.
+    pub overrides: BTreeMap<String, OverrideEntry>,
+    /// Allow multiple versions of the same package (default: true).
+    pub multiversion: bool,
+}
+
+impl Default for ScanOptions {
+    fn default() -> Self {
+        Self {
+            arch: None,
+            path_prefix: None,
+            overrides: BTreeMap::new(),
+            multiversion: true,
+        }
+    }
+}
+
+/// Parse a Debian override file (`package priority section [maintainer]`).
+pub fn parse_override_file(text: &str) -> BTreeMap<String, OverrideEntry> {
+    let mut map = BTreeMap::new();
+    for raw_line in text.lines() {
+        let line = raw_line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let mut parts = line.split_whitespace();
+        let Some(pkg) = parts.next() else { continue };
+        let Some(priority) = parts.next() else {
+            continue;
+        };
+        let Some(section) = parts.next() else {
+            continue;
+        };
+        let rest: Vec<&str> = parts.collect();
+        let maintainer = if rest.is_empty() {
+            None
+        } else {
+            Some(rest.join(" "))
+        };
+        map.insert(
+            pkg.to_string(),
+            OverrideEntry {
+                priority: priority.to_string(),
+                section: section.to_string(),
+                maintainer,
+            },
+        );
+    }
+    map
+}
+
+fn apply_override(stanza: &mut Stanza, ov: &OverrideEntry) {
+    if !ov.priority.is_empty() && ov.priority != "-" {
+        stanza.set("Priority", ov.priority.clone());
+    }
+    if !ov.section.is_empty() && ov.section != "-" {
+        stanza.set("Section", ov.section.clone());
+    }
+    if let Some(maint) = &ov.maintainer {
+        if let Some((old, new)) = maint.split_once("=>") {
+            let old = old.trim();
+            let new = new.trim();
+            if stanza.get("Maintainer").is_some_and(|m| m.trim() == old) {
+                stanza.set("Maintainer", new.to_string());
+            }
+        } else {
+            stanza.set("Maintainer", maint.clone());
+        }
+    }
+}
+
 /// Scan `root` recursively for `*.deb`, extract control + checksums.
 pub fn scan_packages(root: &Path) -> Result<Vec<IndexEntry>, String> {
+    scan_packages_with_options(root, &ScanOptions::default())
+}
+
+/// Scan `root` recursively for `*.deb` with architecture filtering and override injection.
+pub fn scan_packages_with_options(
+    root: &Path,
+    opts: &ScanOptions,
+) -> Result<Vec<IndexEntry>, String> {
+    if !root.is_dir() {
+        return Err(format!("not a directory: {}", root.display()));
+    }
     let mut debs = Vec::new();
     collect_debs(root, root, &mut debs).map_err(|e| e.to_string())?;
     let mut entries = Vec::new();
-    for (abs, _rel) in debs {
+    for (abs, rel) in debs {
         let data = fs::read(&abs).map_err(|e| e.to_string())?;
         let stanza = extract_control(&abs)?;
-        let stanza = stanza.into_iter().next().unwrap_or_default();
+        let mut stanza = stanza.into_iter().next().unwrap_or_default();
+        if let Some(target_arch) = &opts.arch {
+            let pkg_arch = stanza.get("Architecture").unwrap_or("");
+            if pkg_arch != target_arch && pkg_arch != "all" {
+                continue;
+            }
+        }
+        if let Some(pkg_name) = stanza.get("Package").map(str::to_string) {
+            if let Some(ov) = opts.overrides.get(&pkg_name) {
+                apply_override(&mut stanza, ov);
+            }
+        }
+        let filename = match &opts.path_prefix {
+            Some(prefix) if !prefix.is_empty() => Path::new(prefix).join(&rel),
+            _ => abs,
+        };
         let md5 = format!("{:x}", Md5::digest(&data));
         let sha1 = format!("{:x}", Sha1::digest(&data));
         let sha256 = format!("{:x}", Sha256::digest(&data));
         entries.push(IndexEntry {
             stanza,
-            filename: abs,
+            filename,
             size: data.len() as u64,
             md5,
             sha1,
@@ -260,6 +388,13 @@ pub fn scan_packages(root: &Path) -> Result<Vec<IndexEntry>, String> {
         );
         ka.cmp(&kb)
     });
+    if !opts.multiversion {
+        let mut seen = std::collections::BTreeSet::new();
+        entries.retain(|e| {
+            let pkg = e.stanza.get("Package").unwrap_or("").to_string();
+            seen.insert(pkg)
+        });
+    }
     Ok(entries)
 }
 
@@ -480,5 +615,68 @@ mod tests {
         assert_eq!(entries.len(), 1);
         let out = render_entry(&entries[0]);
         assert!(out.contains("Description: short\n cont1\n cont2\n"));
+    }
+
+    #[test]
+    fn override_file_injects_priority_section_and_maintainer_aaa() {
+        // Arrange
+        let d = tempfile::tempdir().unwrap();
+        make_deb(
+            d.path(),
+            "foo_1.0_amd64.deb",
+            "Package: foo\nVersion: 1.0\nArchitecture: amd64\nMaintainer: Old <old@ex>\nDescription: d\n",
+        );
+        let ov_text = "# comment\nfoo required utils New Maint <new@ex>\n";
+        let opts = ScanOptions {
+            overrides: parse_override_file(ov_text),
+            ..Default::default()
+        };
+
+        // Act
+        let entries = scan_packages_with_options(d.path(), &opts).unwrap();
+
+        // Assert
+        assert_eq!(entries.len(), 1);
+        assert_eq!(entries[0].stanza.get("Priority"), Some("required"));
+        assert_eq!(entries[0].stanza.get("Section"), Some("utils"));
+        assert_eq!(
+            entries[0].stanza.get("Maintainer"),
+            Some("New Maint <new@ex>")
+        );
+    }
+
+    #[test]
+    fn arch_filter_keeps_matching_and_all_aaa() {
+        // Arrange
+        let d = tempfile::tempdir().unwrap();
+        make_deb(
+            d.path(),
+            "a_1.0_amd64.deb",
+            "Package: a\nVersion: 1.0\nArchitecture: amd64\n",
+        );
+        make_deb(
+            d.path(),
+            "b_1.0_arm64.deb",
+            "Package: b\nVersion: 1.0\nArchitecture: arm64\n",
+        );
+        make_deb(
+            d.path(),
+            "c_1.0_all.deb",
+            "Package: c\nVersion: 1.0\nArchitecture: all\n",
+        );
+        let opts = ScanOptions {
+            arch: Some("arm64".into()),
+            ..Default::default()
+        };
+
+        // Act
+        let entries = scan_packages_with_options(d.path(), &opts).unwrap();
+
+        // Assert
+        let names: Vec<_> = entries
+            .iter()
+            .filter_map(|e| e.stanza.get("Package"))
+            .collect();
+        assert_eq!(names, vec!["b", "c"]);
     }
 }

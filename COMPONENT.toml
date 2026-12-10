@@ -18,5 +18,5 @@ depends_on = []
 
 [maturity]
 status = "stable"
-test_evidence = "cargo test: 5 unit tests green; clippy -D warnings clean; fmt clean"
-next_milestone = "override-file field injection; -A arch filtering; .dsc Sources index (dpkg-scansources)"
+test_evidence = "cargo test: 8 unit tests + 4 AAA CLI integration tests green (override-file injection, -a/-A/--arch filtering, path-prefix); clippy -D warnings clean; fmt clean"
+next_milestone = "extra-override (-e) and hash selection (-h) parity"
