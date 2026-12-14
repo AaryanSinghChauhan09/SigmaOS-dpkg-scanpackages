@@ -10,9 +10,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** dpkg-scanpackages-compatible Packages index generator: .deb control extraction (ar+tar+gz/xz/zst), checksums, sorted deb822 output
 - **Implementation:** Rust crate — 2 source file(s), ~779 LOC
 - **Language:** rust · **Maturity:** stable
-- **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** fix: mark tools-sigmaos.sh executable (2026-12-10)
-- **Working tree:** 2 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 2
+- **Last commit:** docs: add current working and connection status (2026-12-12)
+- **Working tree:** clean
 
 ## Connection status
 
