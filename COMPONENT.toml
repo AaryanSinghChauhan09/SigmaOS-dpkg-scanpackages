@@ -5,7 +5,7 @@ version = "0.1.0"
 format = "rust"
 id = "dpkg-scanpackages"
 license = "GPL-3.0-or-later"
-description = "dpkg-scanpackages-compatible Packages index generator: .deb control extraction (ar+tar+gz/xz/zst), checksums, sorted deb822 output"
+description = "dpkg-scanpackages-compatible Packages index generator: File::Find .deb discovery, dpkg-deb control extraction, checksums, maintainer overrides, multiversion"
 
 [component.metadata]
 category = "packaging"
@@ -18,5 +18,5 @@ depends_on = []
 
 [maturity]
 status = "stable"
-test_evidence = "cargo test: 8 unit tests + 4 AAA CLI integration tests green (override-file injection, -a/-A/--arch filtering, path-prefix); clippy -D warnings clean; fmt clean"
-next_milestone = "extra-override (-e) and hash selection (-h) parity"
+test_evidence = "cargo test: 8 AAA CLI tests green; clippy -D warnings clean; fmt clean; differential-verified ~200 scenarios byte-identical vs real dpkg-scanpackages 1.22.6ubuntu6.6"
+next_milestone = "dpkg-genchanges / dpkg-gencontrol / dpkg-distaddfile parity ports"

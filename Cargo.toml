@@ -21,13 +21,10 @@ name = "dpkg-scanpackages"
 path = "src/main.rs"
 
 [dependencies]
-flate2 = "1"
-tar = "0.4"
-xz2 = "0.1"
-zstd = "0.13"
 md-5 = "0.10"
 sha-1 = "0.10"
 sha2 = "0.10"
+regex = "1.13.2"
 
 [dev-dependencies]
 pretty_assertions = "1.4"

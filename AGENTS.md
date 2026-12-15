@@ -20,8 +20,25 @@ cargo fmt --check
 
 ## Component notes
 
-- `parse_deb822` folds continuation lines (one leading ws stripped).
-- `extract_control` handles control.tar.gz/.xz/.zst/uncompressed;
-  ar parser supports `//` long-name table and `/NNN` references.
-- `render_entry` drops control-side synth fields and recomputes them.
-- Entries sorted by (Package, Version) like upstream.
+- Faithful port of the reference `dpkg-scanpackages` perl script (dpkg
+  1.22.x): `File::Find` `follow=>1 follow_skip=>2` archive discovery,
+  `dpkg-deb -I <deb> control` subprocess per package, deb822
+  `Dpkg::Control` (CTRL_REPO_PKG) parse/output, `Dpkg::Version`
+  `REL_GT` repeat detection, `Dpkg::Checksums` md5/sha1/sha256,
+  maintainer override files (`old => new`, `//` lists,
+  changedmaint/samemaint/spurious/missing warning blocks), `-e`
+  extra overrides, `-M` X-Medium, `--multiversion`.
+- Getopt::Long `posix_default bundling_values no_ignorecase` quirks
+  replicated (`--x` single-char long forms, bundling, `--opt=` rules).
+- Diagnostics replicate perl semantics: `use warnings` line numbers,
+  `$!` errno model (lazy `-t` tty probe → ENOTTY 25, EOF reads clear,
+  `die` exits `$!` else `$?>>8` else 255), `$?` child wait status,
+  `DPKG_COLORS` report coloring.
+- File::Find details: basename `$_` matching (`.` for top dirs),
+  LIFO dir traversal, top-symlink resolution (dir→descend with
+  symlink-name prefix, file→resolved absolute name), inode dedup,
+  absolute normalized top paths.
+- Override/compressed inputs read via external gzip/bzip2/xz/lzma
+  like `Dpkg::Compression::FileHandle`; directory reads yield empty.
+- Differential-verified: ~200 scenarios byte-identical vs real
+  dpkg-scanpackages 1.22.6ubuntu6.6 (stdout/stderr/rc).
