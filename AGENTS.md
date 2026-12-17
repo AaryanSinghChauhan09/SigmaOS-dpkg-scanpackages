@@ -42,3 +42,7 @@ cargo fmt --check
   like `Dpkg::Compression::FileHandle`; directory reads yield empty.
 - Differential-verified: ~200 scenarios byte-identical vs real
   dpkg-scanpackages 1.22.6ubuntu6.6 (stdout/stderr/rc).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-scanpackages-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
