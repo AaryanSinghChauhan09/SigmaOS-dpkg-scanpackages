@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-scanpackages-maintenance
-description: Maintain SigmaOS-dpkg-scanpackages (packaging): dpkg-scanpackages-compatible Packages index generator: File::Find .deb discovery, dpkg-deb control extraction, checksums, maintainer overrides, multiversion
+description: "Maintain SigmaOS-dpkg-scanpackages (packaging): dpkg-scanpackages-compatible Packages index generator: File::Find .deb discovery, dpkg-deb control extraction, checksums, maintainer overrides, multiversion"
 ---
 
 # SigmaOS-dpkg-scanpackages Maintenance & Parity Skill
