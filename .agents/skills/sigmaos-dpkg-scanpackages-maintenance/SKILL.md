@@ -14,7 +14,7 @@ Use this skill whenever modifying `SigmaOS-dpkg-scanpackages` code, manifests, t
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
 - **Provides:** `dpkg-scanpackages`, `sigmaos-dpkg-scanpackages`
 - **Depends On:** None declared
-- **Test Evidence:** cargo test: 8 AAA CLI tests green; clippy -D warnings clean; fmt clean; differential-verified ~200 scenarios byte-identical vs real dpkg-scanpackages 1.22.6ubuntu6.6
+- **Test Evidence:** cargo test: 8 AAA CLI tests green; clippy -D warnings clean; fmt clean; differential-verified ~200 scenarios byte-identical vs real dpkg-scanpackages 1.22.6ubuntu6.6; `tests/build-deb.sh` green — installs as `/usr/bin/sigmaos-dpkg-scanpackages` (never `/usr/bin/dpkg-scanpackages`, dpkg-dev collision); Depends: dpkg
 - **Next Milestone:** dpkg-genchanges / dpkg-gencontrol / dpkg-distaddfile parity ports
 
 ## 2. Source of Truth

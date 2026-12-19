@@ -21,6 +21,17 @@ dpkg-scanpackages binary-dir [override-file] > Packages
 `parse_deb822`, `parse_ar`(internal), `extract_control`, `scan_packages`,
 `render_entry`, `render_packages`, `stanza_map`, `IndexEntry`, `Stanza`.
 
+## Packaging
+
+`scripts/build-deb.sh` builds the binary with cargo and packs it as
+`sigmaos-dpkg-scanpackages_<ver>_<arch>.deb` via `dpkg-deb` for the
+SigmaOS Debian overlay (`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`).
+The binary installs as `/usr/bin/sigmaos-dpkg-scanpackages` —
+deliberately **not** `/usr/bin/dpkg-scanpackages` — so it cannot
+collide with `dpkg-dev`. Depends: `dpkg` (uses `dpkg-deb`).
+`tests/build-deb.sh` verifies the package. Flags: `--debug`,
+`--output=DIR`, `--version=VER` (default `0.1.0-1` from `Cargo.toml`).
+
 ## See Also
 
 - SigmaOS-lintian — .deb parsing/policy checks (deb.rs)
