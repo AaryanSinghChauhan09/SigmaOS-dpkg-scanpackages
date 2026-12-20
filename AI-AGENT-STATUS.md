@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-dpkg-scanpackages
-- **Description:** dpkg-scanpackages-compatible Packages index generator: .deb control extraction (ar+tar+gz/xz/zst), checksums, sorted deb822 output
-- **Implementation:** Rust crate — 2 source file(s), ~779 LOC
+- **Description:** dpkg-scanpackages-compatible Packages index generator: File::Find .deb discovery, dpkg-deb control extraction, checksums, maintainer overrides, multiversion
+- **Implementation:** Rust crate — 2 source file(s), ~2214 LOC
 - **Language:** rust · **Maturity:** stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: add current working and connection status (2026-12-12)
+- **Last commit:** fix(deb): strip ELF payload and repair changelog test (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
@@ -43,3 +43,7 @@ Fleet-wide rules (apply to every change in this repo):
 - Never commit secrets/keys/tokens — env vars or a secret manager only.
 - Component docs live in the GitHub Wiki; this file is generated status,
   not prose documentation.
+- SigmaOS ships Arch-derived and Debian-derived (trixie) tracks. For
+  Debian-edition work follow the readiness gates in `STATUS.md`
+  (§4.1/§4.1a): d-i preseed parity, `--dry-run`-first destructive ops,
+  lintian/piuparts gates, signed `InRelease`, snapshot pinning.
