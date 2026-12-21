@@ -19,7 +19,7 @@ Use this skill whenever modifying `SigmaOS-dpkg-scanpackages` code, tests, manif
 | **Category** | Package Management |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "dpkg-scanpackages", "sigmaos-dpkg-scanpackages" |
 | **Depends on** | None declared |
 
