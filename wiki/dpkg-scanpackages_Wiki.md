@@ -6,7 +6,7 @@ dpkg-scanpackages-compatible Packages index generator: File::Find .deb discovery
 
 SigmaOS-dpkg-scanpackages is a SigmaOS component. **Kind:** library · **Category:** packaging
 
-**Provides:** `dpkg-scanpackages` `sigmaos-dpkg-scanpackages`
+**Provides:** `dpkg-scanpackages`, `sigmaos-dpkg-scanpackages`
 
 **Depends on:** (none)
 
