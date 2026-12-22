@@ -3,7 +3,7 @@
 ## Component
 
 - **Name:** SigmaOS-dpkg-scanpackages
-- **Description:** dpkg-scanpackages-compatible Packages index generator: .deb control extraction (ar+tar+gz/xz/zst), checksums, sorted deb822 output
+- **Description:** dpkg-scanpackages-compatible Packages index generator: File::Find .deb discovery, dpkg-deb control extraction, checksums, maintainer overrides, multiversion
 - **Manifest:** `COMPONENT.toml`
 - **Agent rules:** `AGENTS.md`
 
