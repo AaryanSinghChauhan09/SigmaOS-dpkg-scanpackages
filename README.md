@@ -32,6 +32,12 @@ collide with `dpkg-dev`. Depends: `dpkg` (uses `dpkg-deb`).
 `tests/build-deb.sh` verifies the package. Flags: `--debug`,
 `--output=DIR`, `--version=VER` (default `0.1.0-1` from `Cargo.toml`).
 
+## What's next
+
+- Declared next milestone: dpkg-genchanges / dpkg-gencontrol / dpkg-distaddfile parity ports
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - SigmaOS-lintian — .deb parsing/policy checks (deb.rs)
