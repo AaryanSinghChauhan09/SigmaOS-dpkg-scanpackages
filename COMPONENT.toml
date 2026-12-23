@@ -4,6 +4,7 @@ kind = "library"
 version = "0.1.0"
 format = "rust"
 id = "dpkg-scanpackages"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "dpkg-scanpackages-compatible Packages index generator: File::Find .deb discovery, dpkg-deb control extraction, checksums, maintainer overrides, multiversion"
 
