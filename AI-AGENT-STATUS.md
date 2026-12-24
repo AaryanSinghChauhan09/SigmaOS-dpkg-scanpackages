@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~2351 LOC + 3 shell script(s), ~137 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** chore(manifest): backfill language field (2026-12-23)
+- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
 - **Working tree:** clean
 
 ## Connection status
