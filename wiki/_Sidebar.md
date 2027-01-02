@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-scanpackages
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-scanpackages — Development Plan
 - [dpkg-scanpackages_Wiki](dpkg-scanpackages_Wiki.md) — SigmaOS-dpkg-scanpackages Component Wiki
 
 ## Fleet
